@@ -1,0 +1,6 @@
+{
+  "name": "Relatório de Frequência",
+  "description": "Dashboard executivo profissional para análise e controle de entregas de documentos docentes e relatórios de frequência com integração ao Google Sheets e Google Apps Script",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -64,7 +64,7 @@ export function processRawRecords(rows: string[][]): { records: DocumentRecord[]
 
   const colAno = headerRow.findIndex(h => h === 'ano');
   const colMes = headerRow.findIndex(h => h === 'mes');
-  const colDocente = headerRow.findIndex(h => h === 'docente' || h === 'nome' || h === 'professor');
+  const colDocente = headerRow.findIndex(h => h === 'servidor' || h === 'docente' || h === 'nome' || h === 'professor');
   const colEdocs = headerRow.findIndex(h => h.includes('edocs') || h.includes('edoc') || h.includes('registro'));
   const colPrazo = headerRow.findIndex(h => h.includes('prazo') || h.includes('entreguenoprazo'));
   const colEntregue = headerRow.findIndex(h => h === 'entregue' || (h.includes('entregue') && !h.includes('prazo')));
@@ -73,7 +73,7 @@ export function processRawRecords(rows: string[][]): { records: DocumentRecord[]
   const missingCols: string[] = [];
   if (colAno === -1) missingCols.push('ANO');
   if (colMes === -1) missingCols.push('MES');
-  if (colDocente === -1) missingCols.push('DOCENTE');
+  if (colDocente === -1) missingCols.push('SERVIDOR');
   if (colPrazo === -1) missingCols.push('ENTREGUE NO PRAZO');
   if (colEntregue === -1) missingCols.push('ENTREGUE');
   if (colPendente === -1) missingCols.push('PENDENTES');

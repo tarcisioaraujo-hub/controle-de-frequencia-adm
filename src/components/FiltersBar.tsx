@@ -59,7 +59,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
               )}
             </div>
             <p className="text-[11px] text-slate-400 dark:text-slate-500 font-normal">
-              Refine a análise selecionando ano, período, docente ou status de entrega
+              Refine a análise selecionando ano, período, servidor ou status de entrega
             </p>
           </div>
         </div>
@@ -131,11 +131,11 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
           </div>
         </div>
 
-        {/* Filtro: Docente */}
+        {/* Filtro: Servidor */}
         <div className="space-y-1">
           <label className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
             <User className="w-3 h-3 text-slate-400" />
-            <span>Docente ({availableDocentes.length})</span>
+            <span>Servidor ({availableDocentes.length})</span>
           </label>
           <div className="relative">
             <select
@@ -143,7 +143,7 @@ export const FiltersBar: React.FC<FiltersBarProps> = ({
               onChange={e => onFilterChange('docente', e.target.value)}
               className="w-full bg-slate-50 dark:bg-white/[0.04] hover:bg-slate-100/80 dark:hover:bg-white/[0.07] border border-slate-200 dark:border-white/[0.08] text-xs font-semibold rounded-xl px-3 py-2 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none appearance-none cursor-pointer transition-all truncate"
             >
-              <option value="ALL">Todos os Docentes</option>
+              <option value="ALL">Todos os Servidores</option>
               {availableDocentes.map(d => (
                 <option key={d} value={d}>
                   {d}

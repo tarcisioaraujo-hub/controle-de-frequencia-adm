@@ -120,7 +120,7 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
     ? ultimoMes.taxaNoPrazo - penultimoMes.taxaNoPrazo
     : 0;
 
-  // Filtragem e ordenação da tabela de docentes
+  // Filtragem e ordenação da tabela de servidores
   const filteredDocentes = docenteSummaries.filter((d) =>
     d.docente.toLowerCase().includes(docenteSearch.toLowerCase())
   );
@@ -200,11 +200,11 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
           </div>
         </div>
 
-        {/* CARD 3: DOCENTES 100% REGULARES */}
+        {/* CARD 3: SERVIDORES 100% REGULARES */}
         <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-              Docentes Sem Pendências
+              Servidores Sem Pendências
             </span>
             <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
               <CheckCircle className="w-4 h-4" />
@@ -246,7 +246,7 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
 
       </div>
 
-      {/* 2. GRÁFICO DE ROSCA + TABELA DE DOCENTES - ENTREGAS GERAIS */}
+      {/* 2. GRÁFICO DE ROSCA + TABELA DE SERVIDORES - ENTREGAS GERAIS */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* GRÁFICO DE ROSCA: PRAZO, ENTREGUE E PENDENTE */}
@@ -377,14 +377,14 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
           </div>
         </div>
 
-        {/* TABELA: DOCENTES - ENTREGAS GERAIS (APENAS NOME, BARRA DE PROGRESSO E STATUS) */}
+        {/* TABELA: SERVIDORES - ENTREGAS GERAIS (APENAS NOME, BARRA DE PROGRESSO E STATUS) */}
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <h2 className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
                   <Users className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  Docentes - Entregas Gerais
+                  Servidores - Entregas Gerais
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   Acompanhamento nominal individual com barra visual de progresso e status
@@ -395,7 +395,7 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
-                  placeholder="Pesquisar docente..."
+                  placeholder="Pesquisar servidor..."
                   value={docenteSearch}
                   onChange={(e) => setDocenteSearch(e.target.value)}
                   className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 dark:text-slate-200 w-full sm:w-56"
@@ -403,7 +403,7 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
               </div>
             </div>
 
-            {/* TABELA DE DOCENTES - ENTREGAS GERAIS: NOME, PROGRESSO E STATUS */}
+            {/* TABELA DE SERVIDORES - ENTREGAS GERAIS: NOME, PROGRESSO E STATUS */}
             <div className="overflow-x-auto max-h-[500px] overflow-y-auto border border-slate-100 dark:border-slate-800 rounded-xl">
               <table className="w-full text-left text-xs">
                 <thead className="sticky top-0 bg-slate-100/95 dark:bg-slate-800/95 backdrop-blur text-slate-600 dark:text-slate-300 font-semibold uppercase text-[10px] tracking-wider z-10">
@@ -413,7 +413,7 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
                       onClick={() => toggleSort('nome')}
                     >
                       <div className="flex items-center gap-1">
-                        <span>Docente</span>
+                        <span>Servidor</span>
                         <ArrowUpDown className="w-3 h-3 text-slate-400" />
                       </div>
                     </th>
@@ -442,7 +442,7 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
                   {filteredDocentes.length === 0 ? (
                     <tr>
                       <td colSpan={3} className="p-6 text-center text-slate-500">
-                        Nenhum docente encontrado com os filtros atuais.
+                        Nenhum servidor encontrado com os filtros atuais.
                       </td>
                     </tr>
                   ) : (
@@ -451,7 +451,7 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
                         key={d.docente}
                         className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                       >
-                        {/* 1. Nome do Docente */}
+                        {/* 1. Nome do Servidor */}
                         <td className="p-3.5 font-semibold text-slate-800 dark:text-slate-200">
                           <div className="truncate max-w-[220px] sm:max-w-xs" title={d.docente}>
                             {d.docente}
@@ -513,7 +513,7 @@ export const IndicatorsView: React.FC<IndicatorsViewProps> = ({
           </div>
 
           <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
-            <span>Listando <strong>{filteredDocentes.length}</strong> de <strong>{docenteSummaries.length}</strong> docentes</span>
+            <span>Listando <strong>{filteredDocentes.length}</strong> de <strong>{docenteSummaries.length}</strong> servidores</span>
             <span className="font-mono">Ordem Alfabética Padrão</span>
           </div>
         </div>

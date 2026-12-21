@@ -104,7 +104,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
     }
   };
 
-  // Filtragem e Ordenação da Tabela de Docentes
+  // Filtragem e Ordenação da Tabela de Servidores
   const filteredDocentes = useMemo(() => {
     let list = docenteSummaries.filter(d =>
       d.docente.toLowerCase().includes(searchTerm.toLowerCase())
@@ -216,11 +216,11 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
           </div>
         </div>
 
-        {/* Card 3: Docentes Sem Pendências */}
+        {/* Card 3: Servidores Sem Pendências */}
         <div className="bg-white dark:bg-[#111319] p-5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest font-mono">
-              Docentes Sem Pendência
+              Servidores Sem Pendência
             </span>
             <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <CheckCircle className="w-4 h-4" />
@@ -231,7 +231,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
               <span className="text-3xl font-extrabold font-mono tracking-tight text-slate-950 dark:text-white">
                 {docentesSemPendencia.length}
               </span>
-              <span className="text-xs text-slate-400">de {totalDocentes} profs</span>
+              <span className="text-xs text-slate-400">de {totalDocentes} servidores</span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               {formatPercent(taxaDocentesSemPendencia)} de conformidade total
@@ -269,7 +269,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
         </div>
       </div>
 
-      {/* Grid: Rosca de Entregas + Tabela de Docentes */}
+      {/* Grid: Rosca de Entregas + Tabela de Servidores */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Rosca: Percentual de Entregas (4 colunas) */}
         <div className="lg:col-span-4 bg-white dark:bg-[#111319] p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between">
@@ -362,7 +362,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
           </div>
         </div>
 
-        {/* Tabela Docentes Entregas Gerais (8 colunas) */}
+        {/* Tabela Servidores Entregas Gerais (8 colunas) */}
         <div className="lg:col-span-8 bg-white dark:bg-[#111319] p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] shadow-xs flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -372,7 +372,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
                     <Users className="w-4 h-4" />
                   </div>
                   <h2 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
-                    Docentes — Desempenho Individual
+                    Servidores — Desempenho Individual
                   </h2>
                 </div>
                 <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">
@@ -387,7 +387,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
                   type="text"
                   value={searchTerm}
                   onChange={e => setSearchTerm(e.target.value)}
-                  placeholder="Buscar docente..."
+                  placeholder="Buscar servidor..."
                   className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-xl outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 dark:text-slate-200 w-full sm:w-52 transition"
                 />
               </div>
@@ -403,7 +403,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
                       onClick={() => handleSort('nome')}
                     >
                       <div className="flex items-center gap-1">
-                        <span>Docente</span>
+                        <span>Servidor</span>
                         {sortField === 'nome' && (sortOrder === 'asc' ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
                       </div>
                     </th>
@@ -431,7 +431,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
                   {filteredDocentes.length === 0 ? (
                     <tr>
                       <td colSpan={3} className="text-center py-10 text-slate-400 text-xs">
-                        Nenhum docente encontrado para o critério selecionado.
+                        Nenhum servidor encontrado para o critério selecionado.
                       </td>
                     </tr>
                   ) : (
@@ -449,7 +449,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
                           className="hover:bg-slate-50/80 dark:hover:bg-white/[0.03] transition-colors cursor-pointer"
                           onClick={() => onFilterDocente(d.docente)}
                         >
-                          {/* Coluna 1: Avatar + Nome Docente */}
+                          {/* Coluna 1: Avatar + Nome Servidor */}
                           <td className="p-3.5 font-semibold text-slate-800 dark:text-slate-200">
                             <div className="flex items-center gap-2.5">
                               <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-white/[0.08] text-slate-600 dark:text-slate-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
@@ -513,7 +513,7 @@ export const IndicatorsPage: React.FC<IndicatorsPageProps> = ({
           {/* Rodapé da Tabela */}
           <div className="flex items-center justify-between text-xs text-slate-400 dark:text-slate-500 pt-3 border-t border-slate-100 dark:border-white/[0.06]">
             <span>
-              Exibindo <strong>{filteredDocentes.length}</strong> de <strong>{totalDocentes}</strong> docentes
+              Exibindo <strong>{filteredDocentes.length}</strong> de <strong>{totalDocentes}</strong> servidores
             </span>
             <span className="font-mono text-[10px]">
               Classificação FAMES

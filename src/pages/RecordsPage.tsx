@@ -127,7 +127,7 @@ export const RecordsPage: React.FC<RecordsPageProps> = ({
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              placeholder="Buscar docente, protocolo..."
+              placeholder="Buscar servidor, protocolo..."
               className="pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-xl outline-none focus:ring-2 focus:ring-blue-500 text-slate-800 dark:text-slate-200 w-full sm:w-60 transition"
             />
           </div>
@@ -170,7 +170,7 @@ export const RecordsPage: React.FC<RecordsPageProps> = ({
                   onClick={() => handleSort('docente')}
                 >
                   <div className="flex items-center gap-1">
-                    <span>Docente</span>
+                    <span>Servidor</span>
                     {sortField === 'docente' && (sortOrder === 'asc' ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />)}
                   </div>
                 </th>
@@ -275,68 +275,4 @@ export const RecordsPage: React.FC<RecordsPageProps> = ({
                         )}
                       </td>
                       <td className="p-3.5 text-center">
-                        <span className={`inline-flex px-2.5 py-0.5 rounded-md text-[10px] font-extrabold uppercase font-mono border ${statusBadge.class}`}>
-                          {statusBadge.text}
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
-
-        {/* Rodapé e Paginação */}
-        <div className="p-4 border-t border-slate-100 dark:border-white/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-          <div className="flex items-center gap-3">
-            <span>
-              Exibindo <strong>{paginatedRecords.length}</strong> de <strong>{filteredRecords.length}</strong> registros
-              {filteredRecords.length < allRecordsCount && ` (filtrado de ${allRecordsCount} totais)`}
-            </span>
-
-            <div className="flex items-center gap-1.5 ml-2">
-              <span>Por página:</span>
-              <select
-                value={pageSize}
-                onChange={e => {
-                  setPageSize(Number(e.target.value));
-                  setCurrentPage(1);
-                }}
-                className="bg-slate-50 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] rounded-lg px-2 py-1 text-xs outline-none cursor-pointer"
-              >
-                <option value="15">15</option>
-                <option value="25">25</option>
-                <option value="50">50</option>
-                <option value="100">100</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px]">
-              Página {currentPage} de {totalPages}
-            </span>
-
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-                disabled={currentPage === 1}
-                className="p-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.05] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-                disabled={currentPage === totalPages}
-                className="p-1.5 rounded-lg border border-slate-200 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.05] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer transition"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+                        <span className={`inline-flex px-2.5 py-0.5 rounded-md text-

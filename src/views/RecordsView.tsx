@@ -43,7 +43,7 @@ export const RecordsView: React.FC<RecordsViewProps> = ({ records }) => {
     });
   }, [records, statusFilter, search]);
 
-  // Ordenação conforme as opções: Docente, Mês, Ano, E-Docs, Status
+  // Ordenação conforme as opções: Servidor, Mês, Ano, E-Docs, Status
   const sortedRecords = useMemo(() => {
     return [...filtered].sort((a, b) => {
       let res = 0;
@@ -98,7 +98,7 @@ export const RecordsView: React.FC<RecordsViewProps> = ({ records }) => {
   // Exportar para CSV
   const exportToCSV = () => {
     if (sortedRecords.length === 0) return;
-    const headers = ['ANO', 'MES', 'DOCENTE', 'E-DOCS', 'STATUS'];
+    const headers = ['ANO', 'MES', 'SERVIDOR', 'E-DOCS', 'STATUS'];
     const rows = sortedRecords.map((r) => [
       r.ano,
       `"${r.mes}"`,
@@ -128,7 +128,7 @@ export const RecordsView: React.FC<RecordsViewProps> = ({ records }) => {
               Controle de Registros E-Docs
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Tabela individual por docente, mês, ano, registro E-Docs e status
+              Tabela individual por servidor, mês, ano, registro E-Docs e status
             </p>
           </div>
 
@@ -138,7 +138,7 @@ export const RecordsView: React.FC<RecordsViewProps> = ({ records }) => {
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               <input
                 type="text"
-                placeholder="Buscar por docente, E-Docs ou mês..."
+                placeholder="Buscar por servidor, E-Docs ou mês..."
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -167,7 +167,7 @@ export const RecordsView: React.FC<RecordsViewProps> = ({ records }) => {
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                { id: 'docente', label: 'Docente' },
+                { id: 'docente', label: 'Servidor' },
                 { id: 'mes', label: 'Mês' },
                 { id: 'ano', label: 'Ano' },
                 { id: 'edocs', label: 'E-Docs' },
@@ -220,7 +220,7 @@ export const RecordsView: React.FC<RecordsViewProps> = ({ records }) => {
           </div>
         </div>
 
-        {/* TABELA PRINCIPAL DE CONTROLE DE REGISTROS (DOCENTE, MÊS, ANO, REGISTRO E-DOCS, STATUS) */}
+        {/* TABELA PRINCIPAL DE CONTROLE DE REGISTROS (SERVIDOR, MÊS, ANO, REGISTRO E-DOCS, STATUS) */}
         <div className="overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-xl">
           <table className="w-full text-left text-xs">
             <thead className="bg-slate-100/90 dark:bg-slate-800/90 backdrop-blur text-slate-600 dark:text-slate-300 font-semibold uppercase text-[10px] tracking-wider sticky top-0 z-10">
@@ -230,7 +230,7 @@ export const RecordsView: React.FC<RecordsViewProps> = ({ records }) => {
                   onClick={() => handleSort('docente')}
                 >
                   <div className="flex items-center gap-1">
-                    <span>Docente</span>
+                    <span>Servidor</span>
                     <ArrowUpDown className="w-3 h-3 text-slate-400" />
                   </div>
                 </th>
@@ -286,7 +286,7 @@ export const RecordsView: React.FC<RecordsViewProps> = ({ records }) => {
                     key={r.id}
                     className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors"
                   >
-                    {/* 1. Nome do Docente */}
+                    {/* 1. Nome do Servidor */}
                     <td className="p-3.5 font-semibold text-slate-800 dark:text-slate-200">
                       {r.docente}
                     </td>

@@ -20,12 +20,12 @@ interface KpiCardsProps {
 export const KpiCards: React.FC<KpiCardsProps> = ({ kpis, onKpiClick }) => {
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {/* Card 1: Total Docentes */}
+      {/* Card 1: Total Servidores */}
       <div className="group relative bg-white dark:bg-[#111319] p-5 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] hover:border-slate-300 dark:hover:border-white/[0.16] shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden">
         {/* Topo do Card */}
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest font-mono">
-            Total de Docentes
+            Total de Servidores
           </span>
           <div className="w-8 h-8 rounded-xl bg-blue-500/10 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center transition-transform group-hover:scale-110">
             <Users className="w-4 h-4" />
@@ -39,7 +39,7 @@ export const KpiCards: React.FC<KpiCardsProps> = ({ kpis, onKpiClick }) => {
               {formatNumber(kpis.totalDocentesUnicos)}
             </span>
             <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">
-              professores
+              servidores
             </span>
           </div>
 

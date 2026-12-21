@@ -368,7 +368,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
       {/* Grid de 3 Cards Executivos de Resumo Qualitativo */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Card 1: Excelência Docente */}
+        {/* Card 1: Excelência dos Servidores */}
         <div className="group bg-white dark:bg-[#111319] p-5 sm:p-6 rounded-2xl border border-slate-200/80 dark:border-white/[0.08] hover:border-emerald-500/40 dark:hover:border-emerald-500/40 shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
@@ -377,7 +377,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 100% Pontualidade
               </span>
               <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                {docentesPerfeitos.length} docentes
+                {docentesPerfeitos.length} servidores
               </span>
             </div>
 
@@ -385,12 +385,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               Conformidade Total
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              Docentes com 100% das entregas realizadas rigorosamente dentro do prazo legal.
+              Servidores com 100% das entregas realizadas rigorosamente dentro do prazo legal.
             </p>
           </div>
 
           <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/[0.06] flex items-center justify-between text-xs">
-            <span className="text-slate-400">Taxa sobre o corpo docente:</span>
+            <span className="text-slate-400">Taxa sobre os servidores:</span>
             <span className="font-mono font-extrabold text-emerald-600 dark:text-emerald-400 text-sm">
               {formatPercent(taxaConformidadeTotal)}
             </span>
@@ -414,7 +414,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               Pendências Não Regularizadas
             </h3>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-              {docentesComPendencia.length} professores possuem relatórios pendentes de validação no E-Docs.
+              {docentesComPendencia.length} servidores possuem relatórios pendentes de validação no E-Docs.
             </p>
           </div>
 
@@ -430,7 +430,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <ChevronRight className="w-3.5 h-3.5" />
             </button>
             <span className="font-mono text-slate-400 text-[11px]">
-              {docentesComPendencia.length} profs
+              {docentesComPendencia.length} serv.
             </span>
           </div>
         </div>

@@ -6,7 +6,7 @@ export function exportRecordsToCSV(records: DocumentRecord[], filename = 'relato
     return;
   }
 
-  const headers = ['ANO', 'MES', 'DOCENTE', 'REGISTRO_EDOCS', 'ENTREGUE_NO_PRAZO', 'ENTREGUE', 'PENDENTE', 'STATUS_SISTEMA'];
+  const headers = ['ANO', 'MES', 'SERVIDOR', 'REGISTRO_EDOCS', 'ENTREGUE_NO_PRAZO', 'ENTREGUE', 'PENDENTE', 'STATUS_SISTEMA'];
   
   const rows = records.map(r => [
     r.ano,
